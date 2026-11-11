@@ -106,3 +106,7 @@ No project virtualenv — run against base.
 2. Journal's "Next" section lists concrete handoff items (file paths, function names, exact commands).
 3. New format findings are folded into `M150605_ICTP1_data_file_conjectures.md`.
 4. If we made commits, note the SHA range in the journal.
+
+## Plot output preference (Dabin, 2026-11-11)
+- Save requested plots as PNG; do not generate PDF plots.
+- Avoid routine CSV/NPZ/JSON exports of inexpensive derived plot data. Retain additional artifacts only when useful for future work and costly to reproduce (e.g. waveform/feature caches or the expensive per-unit classifier audit).

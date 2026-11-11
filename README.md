@@ -94,6 +94,7 @@ these `intT` numbers; for its 1–2 ms pulses the two definitions differ by 1–
 The `stim2Pulses*RandNoise` protocols interleave, within one experiment:
 - `c = 0` conditions — laser only (screen presumably blank), `Tp = 500`.
 - `c = 100` conditions — laser fired `Tp` (400/500/900/1300) ms into a screen stimulus.
+- `c > 0` conditions (100, or 60 in M151020 / M150823) — laser fired `Tp` (400/500/900/1300) ms into a screen stimulus.
 - `Vamp = 0` conditions — the screen stimulus with no laser.
 
 **What the screen stimulus is, is a CONJECTURE.** The parameters (screen region `x1..y2`, square
