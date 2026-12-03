@@ -61,9 +61,9 @@ def plot_single_trial(animal_id=ANIMAL_ID, session=SESSION,
     raster.set_yticks([0, ne//2, ne-1, ne+ni//2, len(selected)-1],
                      ['E 1', f'E {ne//2+1}', f'E {ne}', f'I {ni//2+1}', f'I {ni}'])
     raster.set_ylabel('Cluster (fixed duration labels)')
-    raster.set_title(f'All {ne} putative E clusters above all {ni} putative I clusters | 1 ms bins', fontsize=11)
+    raster.set_title(f'All {ne} putative E clusters above all {ni} putative I clusters | {bin_s*1000:g} ms bins', fontsize=11)
     bar = fig.colorbar(im, ax=raster, ticks=np.arange(maxcount+1), pad=.015, fraction=.025)
-    bar.set_label('Spikes / cluster / 1 ms')
+    bar.set_label(f'Spikes / cluster / {bin_s*1000:g} ms')
     rate.stairs(e_rate, edges_ms, color=colors['E'], lw=1, label=f'E (n={ne})')
     rate.stairs(i_rate, edges_ms, color=colors['I'], lw=1, label=f'I (n={ni})')
     rate.set(xlabel='Time from first laser onset (ms)',
