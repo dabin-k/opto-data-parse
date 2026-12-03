@@ -897,6 +897,22 @@ def prebuild_knn_caches(
             _load_or_build_knn(cache_key, features)
 
 
+def _find_dat(kwx_path: Path) -> Path:
+    """
+    Locate the raw `.dat` that the `.kwx` was sorted from (same stem).
+
+    When kwik/kwx sit in `_klustakwik/` (e.g. M150303_ICTP2, M161122_ICTP), the
+    `.dat` was left in the session dir one level up, so check there too.
+    """
+    name = kwx_path.with_suffix(".dat").name
+    for d in (kwx_path.parent, kwx_path.parent.parent):
+        if (d / name).exists():
+            return d / name
+    raise FileNotFoundError(
+        f"{name} not found in {kwx_path.parent} or {kwx_path.parent.parent}"
+    )
+
+
 def _infer_dat_shape(dat_path: Path, max_time_sample: int) -> tuple[int, int]:
     """
     Infer (n_samples, n_channels) of a headerless int16 `.dat`.
@@ -1276,7 +1292,7 @@ def _load_population_spikes(
     all_times: list[np.ndarray] = []
     all_labels: list[np.ndarray] = []
 
-    dat_path = kwx_path.with_suffix(".dat")
+    dat_path = _find_dat(kwx_path)
     with h5py.File(str(kwik_path), "r") as fk, h5py.File(str(kwx_path), "r") as fx:
         cg_keys = sorted(fk["channel_groups"].keys())
         max_t = max(int(fk[f"channel_groups/{cg}/spikes/time_samples"][()].max())

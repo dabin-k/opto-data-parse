@@ -64,7 +64,7 @@ def _smoothed_cg(
     animal_id = animal_id or base_dir.name
     session_dir = base_dir / str(session)
     kwik_path, kwx_path, _ = dl._find_session_files(session_dir, animal_id, session)
-    dat_path = kwx_path.with_suffix(".dat")
+    dat_path = dl._find_dat(kwx_path)
 
     with h5py.File(str(kwik_path), "r") as fk, h5py.File(str(kwx_path), "r") as fx:
         clusters = fk[f"channel_groups/{cg}/spikes/clusters/main"][()]
